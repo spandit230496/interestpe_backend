@@ -15,7 +15,10 @@ exports.signup = async (req, res) => {
     const hashed = await bcrypt.hash(password, 10);
     const user = await User.create({ phoneNumber, username, emailId, password: hashed, fullName, dateOfBirth, gender });
 
-    document.cookie = `otp_${phoneNumber}=${otp} = "12345"`;
+    // Test-mode OTP flow: store the OTP in-memory for verify-otp to check.
+    // (Server-side Node — there is no `document`; the old line was a browser-ism.)
+    const otp = "12345";
+    otpStore[phoneNumber] = otp;
 
     return res.json({ msg: "User created. Verify OTP to continue.", otp: "12345 (testing)" });
   } catch (err) {

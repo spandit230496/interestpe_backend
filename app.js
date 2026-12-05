@@ -34,6 +34,9 @@ app.use("/api/users", require("./src/routes/user.routes"));
 app.use("/api/customers", require("./src/routes/customer.routes"));
 app.use("/api/khatas", require("./src/routes/khata.routes"));
 app.use("/api/transactions", require("./src/routes/transaction.routes"));
+// Doc contract: the /api/khata prefix carries the dashboard/dues/reports/interests
+// endpoints (14-19). The split routers below are kept for backward compatibility.
+app.use("/api/khata", require("./src/routes/khataApi.routes"));
 app.use("/api/dashboard", require("./src/routes/dashboard.routes"));
 app.use("/api/dues", require("./src/routes/dues.routes"));
 app.use("/api/reports", require("./src/routes/reports.routes"));
