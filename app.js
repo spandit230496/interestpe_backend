@@ -16,10 +16,31 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+// NOTE on ordering:
+// 1. authExtra.routes is mounted BEFORE auth.routes on the same /api/auth prefix.
+//    It uses per-route middleware (no blanket router.use) so it passes every
+//    other /api/auth path through untouched, but it must win on
+//    /reset-pin and /logout.
+// 2. The khata-family routers use the exact top-level prefixes from the API
+//    planning document, so /api/reports, /api/interests, /api/dashboard and
+//    /api/dues each get their own mount rather than one shared prefix.
+app.use("/api/auth", require("./src/routes/authExtra.routes"));
 app.use("/api/auth", require("./src/routes/auth.routes"));
 app.use("/api/contacts", require("./src/routes/contact.routes"));
 app.use("/api/expenses", require("./src/routes/expense.routes"));
 app.use("/api/users", require("./src/routes/user.routes"));
+
+// Khata Book APIs
+app.use("/api/customers", require("./src/routes/customer.routes"));
+app.use("/api/khatas", require("./src/routes/khata.routes"));
+app.use("/api/transactions", require("./src/routes/transaction.routes"));
+app.use("/api/dashboard", require("./src/routes/dashboard.routes"));
+app.use("/api/dues", require("./src/routes/dues.routes"));
+app.use("/api/reports", require("./src/routes/reports.routes"));
+app.use("/api/interests", require("./src/routes/interests.routes"));
+app.use("/api/profile", require("./src/routes/profile.routes"));
+app.use("/api/sync", require("./src/routes/sync.routes"));
+app.use("/api/account", require("./src/routes/account.routes"));
 
 app.get("/ping", (req, res) => {
   res.json("pong");

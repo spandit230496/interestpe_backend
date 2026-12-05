@@ -31,7 +31,7 @@ services:
     volumes:
       - ./:/usr/src/app                 # mount project for dev
       - /usr/src/app/node_modules      # keep container node_modules (prevent overwrite)
-    command: sh -c "./wait-for-postgres.sh && npm run start"
+    command: sh -c "sh ./wait-for-postgres.sh && exec npm run start"
 
 
   pgadmin:
