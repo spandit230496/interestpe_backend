@@ -11,5 +11,6 @@ router.post("/", customerController.addCustomer);
 router.get("/:id/ledger", customerController.getCustomerLedger);
 router.get("/:id", customerController.getCustomer);
 router.put("/:id", customerController.updateCustomer);
+router.patch("/:id", customerController.updateCustomer);
 
 module.exports = router;

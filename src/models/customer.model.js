@@ -11,6 +11,7 @@ const Customer = sequelize.define("Customer", {
   userId: { type: DataTypes.UUID, allowNull: false },
   name: { type: DataTypes.STRING, allowNull: false },
   phone: { type: DataTypes.STRING, allowNull: true },
+  email: { type: DataTypes.STRING, allowNull: true },
   address: { type: DataTypes.STRING, allowNull: true },
   direction: { type: DataTypes.ENUM("receive", "give"), defaultValue: "receive" },
   notes: { type: DataTypes.STRING, allowNull: true },

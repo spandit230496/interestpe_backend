@@ -45,6 +45,18 @@ app.use("/api/profile", require("./src/routes/profile.routes"));
 app.use("/api/sync", require("./src/routes/sync.routes"));
 app.use("/api/account", require("./src/routes/account.routes"));
 
+// Spec-aligned endpoints (Module D loans & interest, Module H settings/notifications/backup).
+app.use("/api/loans", require("./src/routes/loan.routes"));
+app.use("/api/settings", require("./src/routes/settings.routes"));
+
+// Spec top-level prefixes (Module B activity, Module F interest-records).
+app.use("/api/activity", require("./src/routes/activity.routes"));
+app.use("/api/interest-records", require("./src/routes/interestRecords.routes"));
+
+// Spec top-level prefixes (Module H notifications, backup).
+app.use("/api/notifications", require("./src/routes/notification.routes"));
+app.use("/api/backup", require("./src/routes/backup.routes"));
+
 app.get("/ping", (req, res) => {
   res.json("pong");
 });

@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const UserSecurity = require("../models/userSecurity.model");
 const RevokedSession = require("../models/revokedSession.model");
+const { ok, badRequest, serverError } = require("../utils/response");
 
 const userIdOf = (req) => req.user.id;
 
@@ -40,16 +41,16 @@ exports.resetPin = async (req, res) => {
 
     const security = await UserSecurity.findOne({ where: { userId } });
     if (security && security.pinHash && !currentPin) {
-      return res.status(400).json({ msg: "Current PIN is required to reset" });
+      return badRequest(res, "Current PIN is required to reset", { currentPin: ["is required"] });
     }
     if (security && security.pinHash) {
       const match = await bcrypt.compare(String(currentPin), security.pinHash);
-      if (!match) return res.status(400).json({ msg: "Invalid current PIN" });
+      if (!match) return badRequest(res, "Invalid current PIN", { currentPin: ["is incorrect"] });
     }
 
     const pin = String(newPin ?? "");
     if (!/^\d{4,6}$/.test(pin))
-      return res.status(400).json({ msg: "PIN must be 4 to 6 digits" });
+      return badRequest(res, "PIN must be 4 to 6 digits", { newPin: ["must be 4 to 6 digits"] });
 
     const pinHash = await bcrypt.hash(pin, 10);
 
@@ -61,10 +62,10 @@ exports.resetPin = async (req, res) => {
       await UserSecurity.create({ userId, pinHash: pinHash, pinSetAt: new Date() });
     }
 
-    return res.json({ msg: "PIN reset successfully" });
+    return ok(res, null, "PIN reset successfully");
   } catch (err) {
     console.error("Error resetting PIN:", err);
-    return res.status(500).json({ msg: "Error resetting PIN" });
+    return serverError(res, "Error resetting PIN", err);
   }
 };
 
@@ -84,16 +85,14 @@ exports.logout = async (req, res) => {
     // Defensive: clear the access cookie if one was ever set.
     res.clearCookie("accessToken");
 
-    return res.json({
-      msg: "Logged out",
-      revoked,
-      note: revoked
-        ? "Session revocation recorded"
-        : "No valid token supplied; nothing to revoke",
-    });
+    return ok(
+      res,
+      { revoked, note: revoked ? "Session revocation recorded" : "No valid token supplied; nothing to revoke" },
+      "Logged out successfully"
+    );
   } catch (err) {
     console.error("Error logging out:", err);
-    return res.status(500).json({ msg: "Error logging out" });
+    return serverError(res, "Error logging out", err);
   }
 };
 
