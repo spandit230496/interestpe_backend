@@ -7,7 +7,7 @@ const generateTokens = (user) => {
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: "15m", // short life
+      expiresIn: "7d", // long-lived access token (was 15m — users hit TOKEN_EXPIRED too fast)
       issuer: "interestpe",
     }
   );

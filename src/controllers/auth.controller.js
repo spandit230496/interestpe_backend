@@ -74,7 +74,7 @@ exports.verifyOtp = async (req, res) => {
         tokenType: "Bearer",
         accessToken,
         refreshToken,
-        expiresIn: 3600,
+        expiresIn: 604800,
         isNewUser: false,
         user: shapeUser(user),
       },
@@ -109,7 +109,7 @@ exports.signup = async (req, res) => {
       const { accessToken, refreshToken } = generateTokens(existing);
       return created(
         res,
-        { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 3600, user: shapeUser(existing) },
+        { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 604800, user: shapeUser(existing) },
         "Account created successfully"
       );
     }
@@ -132,7 +132,7 @@ exports.signup = async (req, res) => {
     const { accessToken, refreshToken } = generateTokens(user);
     return created(
       res,
-      { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 3600, user: shapeUser(user) },
+      { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 604800, user: shapeUser(user) },
       "Account created successfully"
     );
   } catch (err) {
@@ -156,7 +156,7 @@ exports.login = async (req, res) => {
     const { accessToken, refreshToken } = generateTokens(user);
     return ok(
       res,
-      { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 3600, user: shapeUser(user) },
+      { tokenType: "Bearer", accessToken, refreshToken, expiresIn: 604800, user: shapeUser(user) },
       "Login successful"
     );
   } catch (err) {
@@ -180,7 +180,7 @@ exports.refreshToken = async (req, res) => {
       tokenType: "Bearer",
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
-      expiresIn: 3600,
+      expiresIn: 604800,
     });
   } catch (err) {
     return unauthorized(res, "Invalid refresh token");
